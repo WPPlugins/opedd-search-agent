@@ -4,7 +4,7 @@ Tags: search, ai search, answers, subscribers, chat
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.5.0
+Stable tag: 0.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,15 +40,15 @@ Opedd privacy policy: https://opedd.com/privacy
 == Installation ==
 
 1. Install and activate the plugin.
-2. In your Opedd dashboard, open Search agent, switch it on and upgrade to Opedd Pro.
-3. In WordPress, go to Settings, Opedd Search Agent, and paste your site key (it starts with `ss_`).
-4. Optional: tick "Add a Questions about this story? box at the end of each post", and switch it on in Opedd too (Search agent, Settings, Branding).
+2. In your Opedd dashboard, open Search agent, switch it on in Set up, and upgrade to Opedd Pro in Plan and billing.
+3. In WordPress, go to Settings, Opedd Search Agent, and paste your site key (it starts with `ss_`; it is on the Set up tab of Search agent).
+4. Optional: tick "Add a Questions about this story? box at the end of each post", and switch it on in Opedd too (Search agent, Answers and access).
 5. Optional: add a page called "Search" containing `[opedd_search_agent]`.
 6. Optional: paste an Opedd API key (Opedd, Settings, Developers) so new and edited posts are answered from straight away.
 
-For subscribers-only search, create a pass secret in Search agent, Settings, and paste it into the plugin settings. It is shown once.
+For subscribers-only search, create a pass secret in Search agent, Answers and access, and paste it into the plugin settings. It is shown once.
 
-If your subscribers are not WordPress users (a membership plugin or your own sign-in), tell the plugin who is a subscriber with the `opedd_search_agent_is_subscriber` filter.
+Being logged in does not make a reader a subscriber. Tell the plugin who your paying subscribers are: either enter the capability your membership plugin gives them in "Capability that marks a paying subscriber", or, if your subscribers are not WordPress users (a membership plugin or your own sign-in), use the `opedd_search_agent_is_subscriber` filter.
 
 To mark which posts are for paying readers, return 'only_paid', 'only_free' or 'everyone' from the `opedd_search_agent_audience` filter. To send another post type (for example "analysis"), add it with the `opedd_search_agent_post_types` filter.
 
@@ -71,6 +71,13 @@ With an API key saved, within a few minutes of publishing. Edits are sent the sa
 Yes. Pause it in your Opedd dashboard and the chat box disappears everywhere straight away.
 
 == Changelog ==
+
+= 0.5.1 =
+* Being logged in no longer counts as being a paying subscriber. Choose who does with the new "Capability that marks a paying subscriber" setting or the `opedd_search_agent_is_subscriber` filter. If you use subscribers-only search, set one of these after updating.
+* A wrong site key, pass secret or API key is no longer saved silently: the settings page says what was wrong and keeps the previous value.
+* Changing a post's address takes the old address out of search.
+* A post put back on the site is no longer taken out of search by a late unpublish.
+* Setup help points to the current Search agent tabs: Set up, Answers and access, and Plan and billing.
 
 = 0.5.0 =
 * Optional Opedd API key: posts are sent to Opedd as you publish or edit them, in the background, so the search agent answers from new articles within minutes.
